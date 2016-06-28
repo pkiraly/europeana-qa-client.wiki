@@ -14,37 +14,39 @@ Illustrating the workflow with the API calls:
 1.i. Initializing the measuring session
 ```
    [client]                                         [server]
- 1.   || o- /measuring-session/start  - - - - - - - -> ||
+      || o- /measuring-session/start  - - - - - - - -> ||
       || <- - - - - - - - - - - - - - - [sessionId] -o ||
 ```
 
 1.ii. Measure individual records one-by-one
 ```
-      ||                                               ||
- 2.   || o- /[recordId].csv?sessionId=[sessionId] - -> ||
-      || <- - - - - - - - - - - - - - - - - - [csv] -o ||
+   [client]                                         [server]
       || o- /[recordId].csv?sessionId=[sessionId] - -> ||
       || <- - - - - - - - - - - - - - - - - - [csv] -o ||
       || o- /[recordId].csv?sessionId=[sessionId] - -> ||
       || <- - - - - - - - - - - - - - - - - - [csv] -o ||
-      ||                                               ||
+      || o- /[recordId].csv?sessionId=[sessionId] - -> ||
+      || <- - - - - - - - - - - - - - - - - - [csv] -o ||
 ```
 
 1.iii. Finishing the measuring session
 ```
- 3.   || o- /measuring-session/[sessionId]/stop - - -> ||
+   [client]                                         [server]
+      || o- /measuring-session/[sessionId]/stop - - -> ||
       || <- - - - - - - - - - - - - - - - "success" -o ||
 ```
 
 2.i. Initializing the analyzation phase
 ```
- 4.   || o- /analyzing-session/[sessionId]/start  - -> ||
+   [client]                                         [server]
+      || o- /analyzing-session/[sessionId]/start  - -> ||
       || <- - - - - - - - - - - - - - - - "success" -o ||
 ```
 
 2.ii. Checking the current status perodically.
 ```
- 5.   || o- /analyzing-session/[sessionId]/status - -> ||
+   [client]                                         [server]
+      || o- /analyzing-session/[sessionId]/status - -> ||
       || <- - - - - - - - - - - - - - "in progress" -o ||
       || o- /analyzing-session/[sessionId]/status - -> ||
       || <- - - - - - - - - - - - - - - - - "ready" -o ||
@@ -52,7 +54,8 @@ Illustrating the workflow with the API calls:
 
 2.iii. Downloading the results as a compressed package of JSON and image files.
 ```
- 6.   || o- /analyzing-session/[sessionId]/retrieve -> ||
+   [client]                                         [server]
+      || o- /analyzing-session/[sessionId]/retrieve -> ||
       || <- - - - - - - - - -  [compressed package] -o ||
 ```
 
