@@ -9,7 +9,7 @@ The workflow has the following parts:
     2. Checking the current status perodically. While it is "in progress" the analyzation is running. When it returns "ready" the analyzation is done, and prepared to download.
     3. Downloading the results as a compressed package of JSON and image files.
 
-Illustrating the workflow with the API calls:
+Here is the workflow illustrating as communication between the client and the API:
 
 1.i. Initializing the measuring session
 ```
