@@ -9,10 +9,17 @@ The workflow has the following parts:
     2. Checking the current status perodically. While it is "in progress" the analyzation is running. When it returns "ready" the analyzation is done, and prepared to download.
     3. Downloading the results as JSON and image files.
 
+Illustratin the workflow with the API calls:
 ```
    [client]                                         [server]
+```
+## Initializing the measuring session
+```
  1.   || o- /measuring-session/start  - - - - - - - -> ||
       || <- - - - - - - - - - - - - - - [sessionId] -o ||
+```
+
+```
       ||                                               ||
  2.   || o- /[recordId].csv?sessionId=[sessionId] - -> ||
       || <- - - - - - - - - - - - - - - - - - [csv] -o ||
