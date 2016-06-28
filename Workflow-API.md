@@ -1,7 +1,13 @@
-The workflow has two parts:
+The workflow has the following parts:
 
 1. Measuring individual records
+1.1 Initializing the measuring session. The server returns a sessionId, which should be used in the whole session
+1.2 Measure individual records one-by-one
+1.3 Finishing the measuring session
 2. Analyzing the records
+2.1 Initializing the analyzation phase
+2.2 Checking the current status perodically. While it is "in progress" the analyzation is running. When it returns "ready" the analyzation is done, and prepared to download.
+2.3 Downloading the results as JSON and image files.
 
 ```
    [client]                                         [server]
@@ -29,3 +35,4 @@ The workflow has two parts:
  6.   || o- /analyzing-session/[sessionId]/retrieve -> ||
       || <- - - - - - - - - -  [compressed package] -o ||
 ```
+
