@@ -14,7 +14,7 @@ Here is the workflow illustrating as communication between the client and the AP
 1.i. Initializing the measuring session
 ```
    [client]                                         [server]
-      || o- /measuring-session/start  - - - - - - - -> ||
+      || o- /batch/measuring/start  - - - - - - - - -> ||
       || <- - - - - - - - - - - - - - - [sessionId] -o ||
 ```
 The returned information:
@@ -29,7 +29,7 @@ The returned information:
 1.ii. Measure individual records one-by-one
 ```
    [client]                                         [server]
-      || o- /[recordId].csv?sessionId=[sessionId] - -> ||
+      || o- /batch/[recordId]?sessionId=[sessionId] -> ||
       || <- - - - - - - - - - - - - - - - - - [csv] -o ||
       || o- /[recordId].csv?sessionId=[sessionId] - -> ||
       || <- - - - - - - - - - - - - - - - - - [csv] -o ||
@@ -44,26 +44,48 @@ The returned information:
       || <- - - - - - - - - - - - - - - - "success" -o ||
 ```
 
+The returned information:
+```json
+{
+   "sessionId": "09441177-566e-472c-93e8-7ca002bbaa09",
+   "status": "IDLE",
+   "result": "success"
+}
+```
+
 2.i. Initializing the analyzation phase
 ```
    [client]                                         [server]
-      || o- /analyzing-session/[sessionId]/start  - -> ||
+      || o- /batch/analyzing/[sessionId]/start  - - -> ||
       || <- - - - - - - - - - - - - - - - "success" -o ||
 ```
+The returned information:
+```json
+```
+
 
 2.ii. Checking the current status perodically.
 ```
    [client]                                         [server]
-      || o- /analyzing-session/[sessionId]/status - -> ||
+      || o- /batch/analyzing/[sessionId]/status - - -> ||
       || <- - - - - - - - - - - - - - "in progress" -o ||
-      || o- /analyzing-session/[sessionId]/status - -> ||
+      || o- /batch/analyzing/[sessionId]/status - - -> ||
       || <- - - - - - - - - - - - - - - - - "ready" -o ||
+```
+The returned information:
+```json
+```
+and
+```json
 ```
 
 2.iii. Downloading the results as a compressed package of JSON and image files.
 ```
    [client]                                         [server]
-      || o- /analyzing-session/[sessionId]/retrieve -> ||
+      || o- /batch/analyzing/[sessionId]/retrieve - -> ||
       || <- - - - - - - - - -  [compressed package] -o ||
+```
+The returned information:
+```json
 ```
 
