@@ -122,7 +122,7 @@ A full session with command line tools:
 ```
 curl -i http://example.com/europeana-qa/batch/measuring/start
 ```
-extract the `sessionId` from the response and apply to the consecutive calls
+extract the `sessionId` from the response and apply to the consecutive calls. In this example we use `90836afd-c3ec-4718-bece-38df214b90a9` as `sessionId`.
 
 ```
 curl -i "http://example.com/europeana-qa/batch/00718/plink__f_1_358116?sessionId=90836afd-c3ec-4718-bece-38df214b90a9"
