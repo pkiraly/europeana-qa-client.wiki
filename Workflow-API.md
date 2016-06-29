@@ -17,6 +17,14 @@ Here is the workflow illustrating as communication between the client and the AP
       || o- /measuring-session/start  - - - - - - - -> ||
       || <- - - - - - - - - - - - - - - [sessionId] -o ||
 ```
+The returned information:
+```json
+{
+  "sessionId": "61d62786-97c0-4b67-8f5d-fb38184a35be",
+  "status": "MEASURING",
+  "result":"success"
+}
+```
 
 1.ii. Measure individual records one-by-one
 ```
