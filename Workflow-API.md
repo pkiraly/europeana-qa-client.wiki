@@ -36,6 +36,14 @@ The returned information:
       || o- /[recordId].csv?sessionId=[sessionId] - -> ||
       || <- - - - - - - - - - - - - - - - - - [csv] -o ||
 ```
+The returned information:
+```json
+{
+  "sessionId": "61d62786-97c0-4b67-8f5d-fb38184a35be",
+  "status": "MEASURING",
+  "result": "success"
+}
+```
 
 1.iii. Finishing the measuring session
 ```
@@ -61,6 +69,11 @@ The returned information:
 ```
 The returned information:
 ```json
+{
+   "sessionId": "90836afd-c3ec-4718-bece-38df214b90a9",
+   "status": "ANALYZING",
+   "result": "success"
+}
 ```
 
 
@@ -74,9 +87,19 @@ The returned information:
 ```
 The returned information:
 ```json
+{
+   "sessionId": "90836afd-c3ec-4718-bece-38df214b90a9",
+   "status": "ANALYZING",
+   "result":"in progress"
+}
 ```
-and
+and when ready
 ```json
+{
+   "sessionId": "90836afd-c3ec-4718-bece-38df214b90a9",
+   "status": "ANALYZING",
+   "result": "ready"
+}
 ```
 
 2.iii. Downloading the results as a compressed package of JSON and image files.
@@ -85,7 +108,13 @@ and
       || o- /batch/analyzing/[sessionId]/retrieve - -> ||
       || <- - - - - - - - - -  [compressed package] -o ||
 ```
-The returned information:
-```json
+The returned information is a zipped package. Here is the HTTP header:
+```
+HTTP/1.1 200 OK
+Server: Apache-Coyote/1.1
+Content-Disposition: attachment; filename=analysis.zip
+Content-Type: application/zip
+Transfer-Encoding: chunked
+Date: Wed, 29 Jun 2016 15:31:27 GMT
 ```
 
