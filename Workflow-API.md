@@ -22,7 +22,7 @@ The returned information:
 {
   "sessionId": "61d62786-97c0-4b67-8f5d-fb38184a35be",
   "status": "MEASURING",
-  "result":"success"
+  "result": "success"
 }
 ```
 
