@@ -70,7 +70,7 @@ The returned information:
 The returned information:
 ```json
 {
-   "sessionId": "90836afd-c3ec-4718-bece-38df214b90a9",
+   "sessionId": "61d62786-97c0-4b67-8f5d-fb38184a35be",
    "status": "ANALYZING",
    "result": "success"
 }
@@ -88,7 +88,7 @@ The returned information:
 The returned information:
 ```json
 {
-   "sessionId": "90836afd-c3ec-4718-bece-38df214b90a9",
+   "sessionId": "61d62786-97c0-4b67-8f5d-fb38184a35be",
    "status": "ANALYZING",
    "result":"in progress"
 }
@@ -96,7 +96,7 @@ The returned information:
 and when ready
 ```json
 {
-   "sessionId": "90836afd-c3ec-4718-bece-38df214b90a9",
+   "sessionId": "61d62786-97c0-4b67-8f5d-fb38184a35be",
    "status": "ANALYZING",
    "result": "ready"
 }
